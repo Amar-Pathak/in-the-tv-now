@@ -77,17 +77,18 @@ He is free. No accounts, no ads, no tracking. Look for this icon:
 
 **Phone** (Android 6 or newer). Download [In-the-TV-now.apk](https://github.com/Amar-Pathak/in-the-tv-now/releases/latest/download/In-the-TV-now.apk), open it and follow the screens.
 
-**PC** (Windows 10 or 11, 64-bit). Download [In-the-TV-now-windows.zip](https://github.com/Amar-Pathak/in-the-tv-now/releases/latest/download/In-the-TV-now-windows.zip), unzip it and open `In the TV now.exe`. Windows may say it doesn't know this app, because I haven't paid for a certificate. Click More info, then Run anyway.
+**PC** (Windows 10 or 11, 64-bit). Download [In-the-TV-now-windows.zip](https://github.com/Amar-Pathak/in-the-tv-now/releases/latest/download/In-the-TV-now-windows.zip), unzip it and open `In the TV now.exe`.
 
-**TV** (Android TV or Google TV, Android 6 or newer). It's the same file as for the phone. I put it on my TV from a computer. Follow the steps below, with the file in the platform-tools folder, and in step 4 type this line between the two others:
+> [!NOTE]
+> **Windows will probably warn you, and it hides the button.** Click **More info**, then **Run anyway**. It says that because I haven't paid for a certificate.
 
-```
-adb install In-the-TV-now.apk
-```
+**TV** (Android TV or Google TV, Android 6 or newer). It's the same file as for the phone. Copy it to a USB stick, open it on the TV with a file manager app and install it. That's how I did it.
+
+Then he needs your OK to walk over other apps. If the button in the app doesn't open that page, go there yourself: **Settings, Apps, Special app access, Display over other apps**. Switch on In the TV now and go back to the app. The names can differ a little on your TV.
 
 ## If your TV has no page to allow him
 
-Some TVs don't have it. Mine doesn't. You allow him once from a computer, and that's it.
+Some TVs don't have it. Then you allow him once from a computer, and that's it.
 
 ![Look in the TV first: Settings, Apps, Special app access, Display over other apps. If the page is there, allow In the TV now and skip everything below.](pictures/help-look-first.png)
 
@@ -133,13 +134,15 @@ adb shell appops set com.amarpathak.tvdog SYSTEM_ALERT_WINDOW allow
 
 On a Mac or Linux, type `./adb` instead of `adb`.
 
+No USB stick? Put the app in the platform-tools folder and type `adb install In-the-TV-now.apk` between the two lines.
+
 ### Step 5, on the TV: switch USB debugging off again
 
 <img src="pictures/help-5.png" width="460" alt="He walks on the TV, and USB debugging is switched off">
 
 Open In the TV now. He can walk. Then **switch USB debugging off**, in the same place as step 2, so nobody else on your WiFi can use it. He keeps his permission.
 
-You only need this again if you uninstall the app. I did it this way on my Mi TV with Android 9.
+You only need this again if you uninstall the app. I tried this on my Mi TV with Android 9.
 
 ## What he tells your other screens
 
