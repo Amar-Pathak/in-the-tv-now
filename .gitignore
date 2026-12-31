@@ -1,0 +1,38 @@
+# Signing keys and passwords
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+key.properties
+keystore.properties
+
+# Secrets and local settings
+.env
+.env.*
+*.token
+local.properties
+
+# Private notes
+private/
+notes-private*
+
+# Build output
+node_modules/
+dist/
+out/
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.exe
+*.log
+
+# Editors and system
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

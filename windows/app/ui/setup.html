@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'"
+    />
+    <title>In the TV now</title>
+    <link rel="stylesheet" href="setup.css" />
+  </head>
+  <body>
+    <main id="splash">
+      <svg viewBox="0 0 960 350" width="960" height="350" aria-hidden="true">
+        <rect x="214" y="74" width="392" height="232" rx="12" fill="#F7F5F2" stroke="#1A1A1A" stroke-width="8" />
+        <rect x="340" y="324" width="140" height="8" rx="4" />
+        <path d="M252 170H294M247 205H307M258 239H292" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+        <g id="leap"></g>
+      </svg>
+      <h1>In the TV now</h1>
+      <p>Designed by Amar Pathak</p>
+    </main>
+    <main id="pick" hidden>
+      <h1>Who is coming home?</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <div class="buttons">
+        <button class="main" id="next">Next</button
+        ><button class="quiet" id="noDog">
+          <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+            <path d="M1 19H17M3 19V1H15V19" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M3 1L11 4V19H3Z" fill="currentColor" /></svg
+          >No dog here, just open the door
+        </button>
+      </div>
+    </main>
+    <main id="look" class="split" hidden>
+      <div class="stage"><button class="quiet small" id="swapDog">Change dog</button></div>
+      <section>
+        <h2>Make him yours</h2>
+        <input
+          id="name"
+          maxlength="20"
+          placeholder="His name"
+          aria-label="His name"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="row" data-what="coat">
+          <span>Dog colour</span>
+          <div role="radiogroup" aria-label="Dog colour"></div>
+        </div>
+        <div class="row" data-what="leather">
+          <span>Collar leather</span>
+          <div role="radiogroup" aria-label="Collar leather"></div>
+        </div>
+        <div class="row" data-what="pendant">
+          <span>Pendant</span>
+          <div role="radiogroup" aria-label="Pendant"></div>
+        </div>
+        <div class="row" data-what="metal">
+          <span>Pendant colour</span>
+          <div role="radiogroup" aria-label="Pendant colour"></div>
+        </div>
+        <div class="buttons end"><button class="main" id="bring">Bring him home</button></div>
+      </section>
+    </main>
+    <main id="swap" hidden>
+      <h1>Change your dog</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <div class="buttons">
+        <button class="main" id="swapTo"></button><button class="quiet" id="keep"></button
+        ><small>His name, collar and pendant stay the same.</small>
+      </div>
+    </main>
+    <main id="warn" class="split" hidden>
+      <div class="stage">
+        <b class="tag-note">What Windows shows</b>
+        <div class="alert">
+          <img
+            src="img/windows-asks.png"
+            alt="The Windows firewall question, with Private networks ticked and the Allow access button"
+          /><i class="box one"></i><i class="box two"></i><b class="num one">1</b><b class="num two">2</b>
+        </div>
+      </div>
+      <section>
+        <h2>Windows will ask first</h2>
+        <p class="big">
+          This is normal. He uses your home WiFi to visit your other screens, and Windows asks about that.
+        </p>
+        <p>Keep Private networks ticked, then press Allow access. If you cancel, he stays on this PC.</p>
+        <div class="buttons end"><button class="main" id="ready">I am ready</button></div>
+      </section>
+    </main>
+    <main id="home" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <div class="top">
+          <h1 class="name"></h1>
+          <label class="power"
+            ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+          /></label>
+        </div>
+        <p id="where"></p>
+        <p id="how">To play, close the app and double-click him.</p>
+        <div class="buttons stack">
+          <button class="main see" hidden></button><button class="quiet" id="change">Change his look</button
+          ><button class="quiet" id="toSettings">Settings</button>
+        </div>
+      </section>
+    </main>
+    <main id="out" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <div class="top">
+          <h1 class="name"></h1>
+          <label class="power"
+            ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+          /></label>
+        </div>
+        <p>He ran off to another screen. He comes back when he feels like it, or when you call him.</p>
+        <div class="buttons stack">
+          <button class="quiet" id="outSettings">Settings</button><button class="main" id="call">Call him home</button>
+        </div>
+      </section>
+    </main>
+    <main id="settings" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <div class="top">
+          <h2>Settings</h2>
+          <label class="power"
+            ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+          /></label>
+        </div>
+        <label class="door"
+          ><span
+            ><b>Door open</b
+            ><small>Dogs come and go from any side, as many as fit. Closed: he stays in and nobody visits.</small></span
+          ><input type="checkbox" role="switch" id="door"
+        /></label>
+        <label class="door"
+          ><span
+            ><b>Tell me about new versions</b
+            ><small>Looks on GitHub about once a day. The dogs themselves never need the internet.</small></span
+          ><input type="checkbox" role="switch" id="tell"
+        /></label>
+        <label class="door"
+          ><span><b>Sound</b><small>He barks now and then. Never during a film or a call, or at night.</small></span
+          ><input type="checkbox" role="switch" id="sound"
+        /></label>
+        <p id="problem" role="status"></p>
+        <div class="buttons end"><button class="quiet small see all" hidden></button></div>
+        <div class="buttons"><button class="quiet" id="back">Back</button></div>
+        <small id="version"></small>
+      </section>
+    </main>
+    <main id="update" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <h1 id="uTitle"></h1>
+        <p id="uFirst"></p>
+        <div id="uNotes">
+          <b>What's new</b>
+          <ul></ul>
+        </div>
+        <p id="uText"></p>
+        <div class="buttons stack">
+          <button class="main" id="uMain"></button><button class="quiet" id="uQuiet"></button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="setup.js"></script>
+  </body>
+</html>

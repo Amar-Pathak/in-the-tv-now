@@ -1,0 +1,21 @@
+{
+  "name": "in-the-tv-now",
+  "productName": "In the TV now",
+  "version": "1.0.0",
+  "description": "A dog who lives in your screens.",
+  "author": "Amar Pathak",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-packager . \"In the TV now\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=../../art/icon/icon.ico --app-copyright=\"Copyright (C) 2026 Amar Pathak\" --asar.unpack=\"**/*.node\" --extra-resource=../../dog --extra-resource=../../art --extra-resource=../../LICENSE --extra-resource=../../THIRD_PARTY_NOTICES.md --ignore=test --ignore=^/dist --ignore=^/check-exe --ignore=koffi/doc --ignore=koffi/vendor && node check-exe.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  },
+  "dependencies": {
+    "koffi": "3.6.0"
+  }
+}

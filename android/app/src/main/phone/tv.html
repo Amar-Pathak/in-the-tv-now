@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'"
+    />
+    <title>In the TV now</title>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="/ui/setup.css" />
+    <link rel="stylesheet" href="tv.css" />
+  </head>
+  <body>
+    <main id="splash">
+      <svg viewBox="0 0 960 350" width="960" height="350" aria-hidden="true">
+        <rect x="214" y="74" width="392" height="232" rx="12" fill="#F7F5F2" stroke="#1A1A1A" stroke-width="8" />
+        <rect x="340" y="324" width="140" height="8" rx="4" />
+        <path d="M252 170H294M247 205H307M258 239H292" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+        <g id="leap"></g>
+      </svg>
+      <h1>In the TV now</h1>
+      <p>Designed by Amar Pathak</p>
+    </main>
+    <main id="pick" hidden>
+      <h1>Who is coming home?</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <div class="buttons">
+        <button class="main" id="next">Next</button
+        ><button class="quiet" id="noDog">
+          <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+            <path d="M1 19H17M3 19V1H15V19" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M3 1L11 4V19H3Z" fill="currentColor" /></svg
+          >No dog here, just open the door
+        </button>
+      </div>
+    </main>
+    <main id="look" class="split" hidden>
+      <div class="stage"><button class="quiet small" id="swapDog">Change dog</button></div>
+      <section>
+        <h2>Make him yours</h2>
+        <input
+          id="name"
+          maxlength="20"
+          placeholder="His name"
+          aria-label="His name"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="row" data-what="coat">
+          <span>Dog colour</span>
+          <div role="radiogroup" aria-label="Dog colour"></div>
+        </div>
+        <div class="row" data-what="leather">
+          <span>Collar leather</span>
+          <div role="radiogroup" aria-label="Collar leather"></div>
+        </div>
+        <div class="row" data-what="pendant">
+          <span>Pendant</span>
+          <div role="radiogroup" aria-label="Pendant"></div>
+        </div>
+        <div class="row" data-what="metal">
+          <span>Pendant colour</span>
+          <div role="radiogroup" aria-label="Pendant colour"></div>
+        </div>
+        <div class="buttons end"><button class="main" id="bring">Bring him home</button></div>
+      </section>
+    </main>
+    <main id="swap" hidden>
+      <h1>Change your dog</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <div class="buttons">
+        <button class="main" id="swapTo"></button><button class="quiet" id="keep"></button
+        ><small>His name, collar and pendant stay the same.</small>
+      </div>
+    </main>
+    <main id="allow" class="split" hidden>
+      <div class="stage">
+        <b class="tag-note">What the TV shows</b>
+        <div class="panel" aria-hidden="true">
+          <div>
+            <h3>Display over other apps</h3>
+            <p class="on"><b>In the TV now</b>Allowed<i></i></p>
+            <p><b>Screen saver</b>Not allowed<i></i></p>
+            <p><b>Media player</b>Not allowed<i></i></p>
+          </div>
+          <b class="num">1</b>
+        </div>
+      </div>
+      <section>
+        <h2>Your TV will ask first</h2>
+        <p class="big">This is normal. It is how he can walk over your film. Your film keeps playing.</p>
+        <p id="steps">Pick In the TV now, press OK so it says Allowed, then press Back.</p>
+        <div class="buttons end"><button class="main" data-ask="allow">Open TV settings</button></div>
+      </section>
+    </main>
+    <main id="home" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <div class="top">
+          <h1 id="title"></h1>
+          <label class="power"
+            ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+          /></label>
+        </div>
+        <p id="where"></p>
+        <button class="main" id="see" hidden></button><button class="quiet" id="change">Change his look</button
+        ><button class="main" id="call" hidden>Call him home</button
+        ><button class="quiet" id="make" hidden>Make a dog</button>
+        <h3>Dogs nearby</h3>
+        <div id="nearby"></div>
+        <button id="door">
+          <svg
+            viewBox="0 0 44 44"
+            width="44"
+            height="44"
+            fill="none"
+            stroke="#1A1A1A"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g class="is-open">
+              <path d="M9.2 38.5V5.5H34.8V38.5M3.7 38.5H7.3M34.8 38.5H40.3" stroke-width="3.7" />
+              <path d="M9.2 5.5L23.8 11V42.2L9.2 38.5Z" fill="#1A1A1A" stroke="none" />
+              <circle cx="19.8" cy="25.7" r="2.2" fill="#F7F5F2" stroke="none" />
+            </g>
+            <g class="is-shut">
+              <path d="M9.2 38.5V5.5H34.8V38.5M3.7 38.5H40.3" stroke-width="3.3" />
+              <circle cx="28.4" cy="22.9" r="2.2" fill="#1A1A1A" stroke="none" />
+            </g></svg
+          ><span><b></b><small></small></span>
+        </button>
+      </section>
+      <svg id="doors" viewBox="0 0 960 540" aria-hidden="true"></svg>
+    </main>
+    <main id="update" class="split" hidden>
+      <div class="stage"></div>
+      <section>
+        <h1 id="uTitle"></h1>
+        <p id="uFirst"></p>
+        <div id="uNotes">
+          <b>What's new</b>
+          <ul></ul>
+        </div>
+        <p id="uText"></p>
+        <div class="buttons stack">
+          <button class="main" id="uMain"></button><button class="quiet" id="uQuiet"></button>
+        </div>
+      </section>
+    </main>
+    <script src="phone.js"></script>
+    <script src="tv.js"></script>
+    <script type="module" src="/ui/setup.js"></script>
+    <script type="module" src="home.js"></script>
+    <script type="module" src="ready.js"></script>
+  </body>
+</html>

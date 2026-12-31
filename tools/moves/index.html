@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Watch the dogs move</title>
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --soft: #5c5c5c;
+        --page: #f7f5f2;
+        --ground: #ddd6ce;
+        --line: #cfc6bc;
+        --red: #b31d28;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          16px/1.45 Inter,
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 24px 56px;
+      }
+      header,
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.2;
+        margin: 0;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+        font-weight: 600;
+      }
+      .stage {
+        background: var(--ground);
+        border-radius: 16px;
+        overflow: hidden;
+        margin: 16px 0;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .now {
+        min-height: 50px;
+      }
+      .now b {
+        display: block;
+        font-size: 20px;
+        font-weight: 650;
+      }
+      .now span {
+        color: var(--soft);
+      }
+      .set {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+        font-size: 15px;
+        color: inherit;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        min-height: 40px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--ink);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      #moves {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px 32px;
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 16px 16px 40px;
+        }
+        #moves {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Watch the dogs move</h1>
+        <div class="set" id="who" role="group" aria-label="Which dogs"></div>
+      </header>
+      <div class="stage"><svg id="stage" role="img" aria-label="The dogs moving"></svg></div>
+      <div class="bar">
+        <div class="now"><b id="name"></b><span id="when"></span></div>
+        <div class="set" role="group" aria-label="Playback">
+          <button id="own">On his own</button><button id="all">Show every move</button><button id="pause">Pause</button
+          ><button id="dark">Dark screen</button><button id="real">Real app timing</button
+          ><button data-speed="1">Normal speed</button><button data-speed=".35">Slow</button>
+        </div>
+      </div>
+      <div id="moves"></div>
+    </main>
+    <script type="module">
+      import { Dog, MOVES, PLAYS } from '../../dog/movement.js';
+      import { life, together } from '../../dog/life.js';
+      import { View } from '../../dog/view.js';
+      import { unpack } from '../../art/dogs/looks.js';
+      const $ = (id) => document.getElementById(id);
+      const WHO = [
+        ['D', 'Doberman', 2200, 960],
+        ['S', 'Shih Tzu', 920, 410],
+        ['DD', 'Two Dobermans', 2700, 1080],
+        ['SS', 'Two Shih Tzus', 1130, 460],
+        ['DS', 'Doberman and Shih Tzu', 2500, 1000],
+      ];
+      const SECOND = { D: { ...unpack('D.1.5.2.1.M') }, S: { ...unpack('S.1.1.1.2.M') } },
+        FIRST = { D: unpack('D.0.0.0.0.B'), S: unpack('S.0.0.3.1.C') };
+      const svg = $('stage');
+      let who,
+        W,
+        dogs,
+        run,
+        wait,
+        list,
+        at,
+        all = false,
+        real = false,
+        speed = 1,
+        paused = false,
+        dark = false;
+
+      let views = [];
+      function pick(id) {
+        const [, , w, h] = WHO.find((q) => q[0] === id);
+        who = id;
+        W = w;
+        svg.replaceChildren();
+        svg.setAttribute('viewBox', `${-w / 2} ${690 - h} ${w} ${h}`);
+        dogs = id.length === 1 ? [new Dog(id, 0)] : [new Dog(id[0], -w / 2 - 500, 1), new Dog(id[1], w / 2 + 500, -1)];
+        views = dogs.map(
+          (d, i) => new View(svg, i && id[0] === id[1] ? SECOND[d.kind] : FIRST[d.kind], { words: true }),
+        );
+        list = id.length === 1 ? MOVES.flatMap((g) => g[1]) : PLAYS;
+        $('who').replaceChildren(...WHO.map(([k, n]) => button(n, k === id, () => pick(k))));
+        const groups = id.length === 1 ? MOVES : [['Playing together', PLAYS]];
+        $('moves').replaceChildren(
+          ...groups.map(([g, l]) => {
+            const s = document.createElement('section'),
+              h = document.createElement('h2'),
+              b = document.createElement('div');
+            h.textContent = g;
+            b.className = 'set';
+            b.append(
+              ...l.map((m) => {
+                const e = button(m[0], false, () => {
+                  all = false;
+                  start(list.indexOf(m));
+                });
+                e.dataset.move = list.indexOf(m);
+                return e;
+              }),
+            );
+            s.append(h, b);
+            return s;
+          }),
+        );
+        start(all ? 0 : -1);
+      }
+      const button = (text, on, fn) => {
+        const b = document.createElement('button');
+        b.textContent = text;
+        b.setAttribute('aria-pressed', on);
+        b.onclick = fn;
+        return b;
+      };
+      function start(i) {
+        at = i;
+        if (i < 0) all = false;
+        const pace = real ? 1 : 0.3,
+          [n, when, fn] =
+            i < 0
+              ? ['', '', (...q) => (dogs.length === 1 ? life(dogs[0], W, { pace }) : together(...dogs, W, { pace }))]
+              : list[i];
+        $('name').textContent = n;
+        $('when').textContent = when;
+        wait = 0;
+        for (const d of dogs) {
+          d.slide = d.air = null;
+          d.lift = 0;
+          if (d.goal !== null) d.do('stand', 0.25);
+          if (dogs.length === 1 && Math.abs(d.x) > W * 0.3) {
+            d.x = 0;
+          }
+        }
+        run = dogs.length === 1 ? fn(dogs[0], W) : fn(dogs[0], dogs[1], W);
+        document.querySelectorAll('[data-move]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.move === i));
+        marks();
+      }
+      function marks() {
+        $('dark').setAttribute('aria-pressed', dark);
+        $('own').textContent = dogs.length > 1 ? 'On their own' : 'On his own';
+        $('own').setAttribute('aria-pressed', at < 0);
+        $('real').setAttribute('aria-pressed', real);
+        $('real').hidden = at >= 0;
+        $('all').setAttribute('aria-pressed', all);
+        $('pause').textContent = paused ? 'Play' : 'Pause';
+        document
+          .querySelectorAll('[data-speed]')
+          .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.speed === speed));
+      }
+      function step(dt) {
+        if (typeof wait === 'number') wait -= dt;
+        while (typeof wait === 'function' ? wait() : wait <= 0) {
+          const r = run.next();
+          if (r.done) {
+            start(all ? (at + 1) % list.length : at);
+            break;
+          }
+          wait = r.value === 'free' ? 0 : r.value;
+        }
+        dogs.forEach((d) => d.step(dt));
+        if (at < 0) {
+          const [a, b] = dogs.map((d) => d.doing || 'Walks'),
+            n = b && a !== b ? a + ' / ' + b : a;
+          if ($('name').textContent !== n) $('name').textContent = n;
+          const w = real
+            ? 'Random, with the waits he would have in the app'
+            : 'Random, with shorter waits so you see more';
+          if ($('when').textContent !== w) $('when').textContent = w;
+        }
+      }
+      const draw = () =>
+        views.forEach((v, i) => {
+          v.light(dark);
+          v.draw(dogs[i].draw());
+        });
+      let last = 0;
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000 || 0);
+        last = now;
+        if (!paused) {
+          step(dt * speed);
+          draw();
+        }
+        requestAnimationFrame(frame);
+      }
+      $('dark').onclick = () => {
+        dark = !dark;
+        document.querySelector('.stage').style.background = dark ? '#3b4a56' : '';
+        marks();
+      };
+      $('all').onclick = () => {
+        all = true;
+        paused = false;
+        start(0);
+      };
+      $('own').onclick = () => {
+        paused = false;
+        start(-1);
+      };
+      $('real').onclick = () => {
+        real = !real;
+        start(-1);
+      };
+      $('pause').onclick = () => {
+        paused = !paused;
+        marks();
+      };
+      document.querySelectorAll('[data-speed]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            speed = +b.dataset.speed;
+            marks();
+          }),
+      );
+      window.test = {
+        pick,
+        start,
+        step,
+        draw,
+        get list() {
+          return list;
+        },
+        get dogs() {
+          return dogs;
+        },
+        stop() {
+          paused = true;
+        },
+        only() {
+          all = false;
+        },
+      };
+      pick('D');
+      draw();
+      if (!location.hash.includes('still')) requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'"
+    />
+    <title>In the TV now</title>
+    <link rel="stylesheet" href="setup.css" />
+  </head>
+  <body>
+    <main id="splash">
+      <svg viewBox="0 200 390 250" aria-hidden="true">
+        <rect x="37" y="253" width="244" height="154" rx="10" fill="#F7F5F2" stroke="#1A1A1A" stroke-width="6" />
+        <rect x="115" y="424" width="88" height="6" rx="3" />
+        <path d="M58 314H84M54 340H94M60 366H82" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" />
+        <g id="leap"></g>
+      </svg>
+      <h1>In the TV now</h1>
+      <p>Designed by Amar Pathak</p>
+    </main>
+    <main id="pick" hidden>
+      <h1>Who is coming home?</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <button class="main" id="next">Next</button>
+      <button class="quiet" id="noDog">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+          <path d="M1 19H17M3 19V1H15V19" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M3 1L11 4V19H3Z" fill="currentColor" /></svg
+        >No dog here, just open the door
+      </button>
+    </main>
+    <main id="look" hidden>
+      <h1>Make him yours</h1>
+      <div class="stage small"><button class="quiet" id="swapDog">Change dog</button></div>
+      <label class="row0"
+        ><span>Name</span
+        ><input
+          id="name"
+          maxlength="20"
+          placeholder="His name"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="done"
+      /></label>
+      <div class="row" data-what="coat">
+        <span>Dog colour</span>
+        <div role="radiogroup" aria-label="Dog colour"></div>
+      </div>
+      <div class="row" data-what="leather">
+        <span>Collar leather</span>
+        <div role="radiogroup" aria-label="Collar leather"></div>
+      </div>
+      <div class="row" data-what="pendant">
+        <span>Pendant</span>
+        <div role="radiogroup" aria-label="Pendant"></div>
+      </div>
+      <div class="row" data-what="metal">
+        <span>Pendant colour</span>
+        <div role="radiogroup" aria-label="Pendant colour"></div>
+      </div>
+      <button class="main end" id="bring">Bring him home</button>
+    </main>
+    <main id="swap" hidden>
+      <h1>Change your dog</h1>
+      <div class="dogs" role="radiogroup" aria-label="Your dog"></div>
+      <small>His name, collar and pendant stay the same.</small>
+      <button class="main" id="swapTo"></button>
+      <button class="quiet" id="keep"></button>
+    </main>
+    <main id="allow" hidden>
+      <h1>Your phone will ask first</h1>
+      <div class="picture" aria-hidden="true">
+        <b class="tag-note">What Android shows</b>
+        <div class="page">
+          <div class="bar">
+            <svg width="20" height="20" viewBox="0 0 20 20">
+              <path d="M10 3L3 10L10 17M3 10H18" fill="none" stroke="#1f1f1f" stroke-width="2" /></svg
+            >Display over other apps
+          </div>
+          <div class="app">
+            <i></i><span><b>In the TV now</b>1.0</span>
+          </div>
+          <div class="switch"><span>Allow display over other apps</span><i></i><b class="num">1</b></div>
+          <small>Allow this app to display on top of other apps you are using.</small>
+        </div>
+      </div>
+      <p>This is normal. It is how he can walk around while you use other apps. Turn the switch on, then go back.</p>
+      <button class="main end" data-ask="allow">Open Android settings</button>
+      <button class="quiet" data-skip="allow">Not now</button>
+    </main>
+    <main id="notify" hidden>
+      <h1>And one small notification</h1>
+      <div class="picture dim" aria-hidden="true">
+        <b class="tag-note">What Android shows</b>
+        <div class="question">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#0b57d0">
+            <path
+              d="M4 19V17H6V10A6 6 0 0 1 10.500 4.200V3.500A1.500 1.500 0 0 1 13.500 3.500V4.200A6 6 0 0 1 18 10V17H20V19ZM12 22A2 2 0 0 1 10 20H14A2 2 0 0 1 12 22Z"
+            />
+          </svg>
+          <p>Allow <b>In the TV now</b> to send you notifications?</p>
+          <div class="yes">Allow<b class="num">1</b></div>
+          <div>Don’t allow</div>
+        </div>
+      </div>
+      <p>
+        This is normal too. While he is out, Android keeps a small notification where you can stop him. Press Allow.
+      </p>
+      <button class="main end" data-ask="notify">Show me the question</button>
+      <button class="quiet" data-skip="notify">Not now</button>
+    </main>
+    <main id="home" hidden>
+      <div class="top">
+        <h1 class="name"></h1>
+        <label class="power"
+          ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+        /></label>
+      </div>
+      <p id="where"></p>
+      <div class="stage"></div>
+      <p id="how"></p>
+      <button class="main end see" hidden></button>
+      <button class="quiet end" id="change">Change his look</button>
+      <button class="quiet" id="toSettings">Settings</button>
+    </main>
+    <main id="out" hidden>
+      <div class="top">
+        <h1 class="name"></h1>
+        <label class="power"
+          ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+        /></label>
+      </div>
+      <p>He ran off to another screen</p>
+      <div class="stage"></div>
+      <p>He comes back when he feels like it, or when you call him.</p>
+      <button class="quiet end" id="outSettings">Settings</button>
+      <button class="main" id="call">Call him home</button>
+    </main>
+    <main id="settings" hidden>
+      <div class="top">
+        <h1>Settings</h1>
+        <label class="power"
+          ><span></span><input type="checkbox" role="switch" class="on" aria-label="On or off"
+        /></label>
+      </div>
+      <label class="door"
+        ><span
+          ><b>Door open</b
+          ><small>Dogs come and go from any side, as many as fit. Closed: he stays in and nobody visits.</small></span
+        ><input type="checkbox" role="switch" id="door"
+      /></label>
+      <label class="door"
+        ><span
+          ><b>Tell me about new versions</b
+          ><small>Looks on GitHub about once a day. The dogs themselves never need the internet.</small></span
+        ><input type="checkbox" role="switch" id="tell"
+      /></label>
+      <label class="door"
+        ><span><b>Sound</b><small>He barks now and then. Never during a film or a call, or at night.</small></span
+        ><input type="checkbox" role="switch" id="sound"
+      /></label>
+      <p id="problem" role="status"></p>
+      <button class="quiet see all" hidden></button>
+      <button class="quiet end" id="back">Back</button>
+      <small class="middle" id="version"></small>
+    </main>
+    <main id="update" hidden>
+      <h1 id="uTitle"></h1>
+      <p id="uFirst"></p>
+      <div class="stage"></div>
+      <div id="uNotes">
+        <b>What's new</b>
+        <ul></ul>
+      </div>
+      <p id="uText"></p>
+      <button class="main end" id="uMain"></button>
+      <button class="quiet" id="uQuiet"></button>
+    </main>
+    <script src="phone.js"></script>
+    <script type="module" src="/ui/setup.js"></script>
+    <script type="module" src="ready.js"></script>
+  </body>
+</html>

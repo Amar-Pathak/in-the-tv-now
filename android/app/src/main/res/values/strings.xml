@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">In the TV now</string>
+    <string name="stop">Switch him off</string>
+    <string name="channel">Dog on screen</string>
+    <string name="notification">He walks on this screen</string>
+    <string name="too_old">He needs a newer Android System WebView.\n\nOpen the Play Store on this device, search for Android System WebView, update it, and open me again.\n\nThis one is version %1$s.</string>
+</resources>
